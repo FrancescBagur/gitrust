@@ -97,6 +97,7 @@ cherry-pick and an undo all stop here instead of being thrown away.
 - [x] Force push with lease, and sending tags
 - [x] Pull four ways: fetch, merge, fast-forward only and rebase
 - [x] A column of branches and tags to the left of the graph
+- [x] Every column of the graph as wide as you drag it, and it stays that way
 - [x] Search the history by message, author or hash
 - [x] A board of columns, worked out from the graph and storing nothing
 - [x] In review means a pull request is open, asked of the forge through
