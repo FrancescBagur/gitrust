@@ -20,6 +20,8 @@
  *     move X Y      put the pointer there
  *     click N       1 left, 2 middle, 3 right, 4 and 5 the wheel
  *     double N      twice, inside the time a double click is allowed
+ *     press N       the button goes down and stays down
+ *     release N     and comes back up: a drag is a press, moves, a release
  *     sleep MS      wait, so the program can answer
  *
  * Several in one go, in the order given.
@@ -87,6 +89,10 @@ int main(int argc, char **argv) {
             xclick(dpy, b, 0, 0); xflush(dpy); nap(60);
             xclick(dpy, b, 1, 0); xflush(dpy); nap(30);
             xclick(dpy, b, 0, 0);
+        } else if (!strcmp(what, "press") && i < argc) {
+            xclick(dpy, (unsigned int)atoi(argv[i++]), 1, 0);
+        } else if (!strcmp(what, "release") && i < argc) {
+            xclick(dpy, (unsigned int)atoi(argv[i++]), 0, 0);
         } else if (!strcmp(what, "sleep") && i < argc) {
             xflush(dpy); nap(atol(argv[i++]));
         } else {

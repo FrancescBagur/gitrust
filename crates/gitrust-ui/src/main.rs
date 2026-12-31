@@ -4816,7 +4816,13 @@ impl Open {
                         self.job.is_some(),
                         self.is_remote(),
                         settings.waves,
+                        &mut settings.columns,
                     );
+                    // Written down when the edge is let go of, and not
+                    // sixty times a second while it is being dragged.
+                    if asked.resized {
+                        let _ = settings.save();
+                    }
                     if let Some(oid) = asked.show {
                         self.select_commit(oid);
                     }
